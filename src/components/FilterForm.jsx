@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from '../axiosInstance';
 
-const FilterForm = ({ onFilterChange }) => {
+const FilterForm = ({ onFilterChange, onSuggestJobs }) => {
   const [nganhNghe, setNganhNghe] = useState([]);
   const [chuyenNganh, setChuyenNganh] = useState([]);
   const [viTri, setViTri] = useState([]);
@@ -218,9 +218,24 @@ const FilterForm = ({ onFilterChange }) => {
         </div>
       </div>
 
-      <button type="submit" className="w-full mt-6 bg-blue-600 text-white py-2 rounded hover:bg-blue-700 font-semibold">
+      <div className="flex gap-4 mt-6">
+      <button
+        type="submit"
+        className="flex-1 bg-blue-600 text-white py-2 rounded hover:bg-blue-700 font-semibold"
+      >
         Tìm việc
       </button>
+      <button
+        type="button"
+        onClick={() => {
+          console.log("👉 Nút gợi ý được bấm");
+          if(onSuggestJobs) onSuggestJobs();
+        }}
+        className="flex-1 bg-green-600 text-white py-2 rounded hover:bg-green-700 font-semibold"
+      >
+        Gợi ý việc làm
+      </button>
+    </div>
     </form>
   );
 };

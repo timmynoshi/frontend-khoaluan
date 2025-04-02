@@ -1,27 +1,50 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
-const JobList = ({ filters }) => {
+const JobList = ({ filters, suggestedJobs }) => {
   const [jobs, setJobs] = useState([]);
   const [expandedJobId, setExpandedJobId] = useState(null);
 
+  // 1) useEffect đầu tiên:
+  // Nếu có suggestedJobs => Ưu tiên hiển thị
+  // Nếu không có suggestedJobs và chưa có filters => load initialFilter
   useEffect(() => {
-    const initialFilter = {
-      id_ungvien: "UV01",
-      ViTri: "", ChuyenNganh: "", NganhNghe: "",
-      PhuongXa: "", QuanHuyen: "", TinhTP: "",
-      CapBac: "", TrinhDo: "", ChuyenMon: "", NgoaiNgu: "",
-      KyNang: "", KyNangMem: "",
-      MucLuongMin: null, MucLuongMax: null,
-      DoTuoiMin: null, DoTuoiMax: null,
-      GioiTinh: "", KinhNghiem: null,
-    };
+    if (suggestedJobs && suggestedJobs.length > 0) {
+      // Ưu tiên hiển thị kết quả gợi ý
+      setJobs(suggestedJobs);
+    }
+    else if (!filters) {
+      // Mới vào trang, chưa có filter => load tất cả job
+      const initialFilter = {
+        id_ungvien: "UV01",
+        ViTri: "",
+        ChuyenNganh: "",
+        NganhNghe: "",
+        PhuongXa: "",
+        QuanHuyen: "",
+        TinhTP: "",
+        CapBac: "",
+        TrinhDo: "",
+        ChuyenMon: "",
+        NgoaiNgu: "",
+        KyNang: "",
+        KyNangMem: "",
+        MucLuongMin: null,
+        MucLuongMax: null,
+        DoTuoiMin: null,
+        DoTuoiMax: null,
+        GioiTinh: "",
+        KinhNghiem: null,
+      };
 
-    axios.post('http://localhost:5000/get_jobs', initialFilter)
-      .then((response) => setJobs(response.data))
-      .catch((error) => console.error('Lỗi khi fetch công việc:', error));
-  }, []);
+      axios.post('http://localhost:5000/get_jobs', initialFilter)
+        .then((res) => setJobs(res.data))
+        .catch((err) => console.error('Lỗi khi fetch công việc (initial):', err));
+    }
+  }, [filters, suggestedJobs]);
 
+  // 2) useEffect thứ hai:
+  // Khi filters thay đổi (từ FilterForm) => fetch get_jobs theo bộ lọc
   useEffect(() => {
     if (filters) {
       const requestData = {
@@ -29,11 +52,12 @@ const JobList = ({ filters }) => {
         ...filters
       };
       axios.post('http://localhost:5000/get_jobs', requestData)
-        .then((response) => setJobs(response.data))
-        .catch((error) => console.error('Lỗi khi fetch công việc:', error));
+        .then((res) => setJobs(res.data))
+        .catch((err) => console.error('Lỗi khi fetch công việc (filters):', err));
     }
   }, [filters]);
 
+  // Toggle accordion
   const toggleExpand = (jobId) => {
     setExpandedJobId(prev => (prev === jobId ? null : jobId));
   };
@@ -41,7 +65,7 @@ const JobList = ({ filters }) => {
   return (
     <div className="mt-6">
       <h2 className="text-2xl font-bold mb-4"></h2>
-      <div className="space-y-4 max-h-[600px] overflow-y-auto pr-2">
+      <div className="space-y-4 max-h-[800px] overflow-y-auto pr-2">
         {jobs.length === 0 ? (
           <p>Chưa có công việc phù hợp.</p>
         ) : (
@@ -54,7 +78,9 @@ const JobList = ({ filters }) => {
                 <h3 className="text-lg font-semibold text-blue-700">
                   {job.Ten_CongViec} tại {job.Ten_CongTy}
                 </h3>
-                <p className="text-sm text-gray-600">{job.Ten_ViTri} • {job.MucLuong_CongViec} VND</p>
+                <p className="text-sm text-gray-600">
+                  {job.Ten_ViTri} • {job.MucLuong_CongViec} VND
+                </p>
               </div>
 
               {expandedJobId === job.Id_CongViec && (
@@ -68,17 +94,17 @@ const JobList = ({ filters }) => {
                   <p><strong>Ngoại ngữ:</strong> {job.Ten_NgoaiNgu}</p>
                   <p><strong>Địa chỉ:</strong> {job.Ten_PhuongXa}, {job.Ten_QuanHuyen}, {job.Ten_TinhTP}</p>
                   <p><strong>Kỹ năng:</strong></p>
-                    <ul className="list-disc list-inside text-gray-600 ml-4">
-                      {job.DanhSachKyNang?.split(',').map((k, idx) => (
-                        <li key={idx}>{k.trim()}</li>
-                      ))}
-                    </ul>
+                  <ul className="list-disc list-inside text-gray-600 ml-4">
+                    {job.DanhSachKyNang?.split(',').map((k, idx) => (
+                      <li key={idx}>{k.trim()}</li>
+                    ))}
+                  </ul>
                   <p><strong>Kỹ năng mềm:</strong></p>
                   <ul className="list-disc list-inside text-gray-600 ml-4">
-                      {job.DanhSachKyNangMem?.split(',').map((k, idx) => (
-                        <li key={idx}>{k.trim()}</li>
-                      ))}
-                    </ul>
+                    {job.DanhSachKyNangMem?.split(',').map((k, idx) => (
+                      <li key={idx}>{k.trim()}</li>
+                    ))}
+                  </ul>
                   <p><strong>Kinh nghiệm:</strong> {job.KinhNghiem_CongViec} năm</p>
                   <p><strong>Giới tính yêu cầu:</strong> {job.GioiTinh_CongViec}</p>
                 </div>
