@@ -107,141 +107,120 @@ const FilterForm = ({ onFilterChange }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-
-      {/* Ngành nghề - Chuyên ngành */}
-      <div className="flex space-x-4">
-        <select value={filterData.NganhNghe} onChange={handleNganhChange} className="w-full border px-3 py-2 rounded">
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <h2 className="font-bold text-lg text-blue-700">Ngành nghề</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <select className="border p-2 rounded" value={filterData.NganhNghe} onChange={handleNganhChange}>
           <option value="">Ngành nghề</option>
           {nganhNghe.map(item => (
             <option key={item.Id_NganhNghe} value={item.Ten_NganhNghe}>{item.Ten_NganhNghe}</option>
           ))}
         </select>
-        <select value={filterData.ChuyenNganh} onChange={handleChuyenNganhChange} className="w-full border px-3 py-2 rounded">
+        <select className="border p-2 rounded" value={filterData.ChuyenNganh} onChange={handleChuyenNganhChange}>
           <option value="">Chuyên ngành</option>
           {chuyenNganh.map(item => (
             <option key={item.Id_ChuyenNganh} value={item.Ten_ChuyenNganh}>{item.Ten_ChuyenNganh}</option>
           ))}
         </select>
+        <select className="border p-2 rounded" value={filterData.ViTri} onChange={e => setFilterData({ ...filterData, ViTri: e.target.value })}>
+          <option value="">Vị trí chuyên môn</option>
+          {viTri.map(item => (
+            <option key={item.Id_ViTri} value={item.Ten_ViTri}>{item.Ten_ViTri}</option>
+          ))}
+        </select>
       </div>
 
-      {/* Vị trí chuyên môn */}
-      <select value={filterData.ViTri} onChange={e => setFilterData({ ...filterData, ViTri: e.target.value })} className="w-full border px-3 py-2 rounded">
-        <option value="">Vị trí chuyên môn</option>
-        {viTri.map(item => (
-          <option key={item.Id_ViTri} value={item.Ten_ViTri}>{item.Ten_ViTri}</option>
-        ))}
-      </select>
-
-      {/* Địa chỉ */}
-      <div className="flex space-x-4">
-        <select value={filterData.TinhTP} onChange={handleTinhTPChange} className="w-full border px-3 py-2 rounded">
+      <h2 className="font-bold text-lg text-blue-700">Địa điểm</h2>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <select className="border p-2 rounded" value={filterData.TinhTP} onChange={handleTinhTPChange}>
           <option value="">Tỉnh/TP</option>
           {tinhTP.map(item => (
             <option key={item.Id_TinhTP} value={item.Ten_TinhTP}>{item.Ten_TinhTP}</option>
           ))}
         </select>
-        <select value={filterData.QuanHuyen} onChange={handleQuanHuyenChange} className="w-full border px-3 py-2 rounded">
+        <select className="border p-2 rounded" value={filterData.QuanHuyen} onChange={handleQuanHuyenChange}>
           <option value="">Quận/Huyện</option>
           {quanHuyen.map(item => (
             <option key={item.Id_QuanHuyen} value={item.Ten_QuanHuyen}>{item.Ten_QuanHuyen}</option>
           ))}
         </select>
-        <select value={filterData.PhuongXa} onChange={e => setFilterData({ ...filterData, PhuongXa: e.target.value })} className="w-full border px-3 py-2 rounded">
+        <select className="border p-2 rounded" value={filterData.PhuongXa} onChange={e => setFilterData({ ...filterData, PhuongXa: e.target.value })}>
           <option value="">Phường/Xã</option>
           {phuongXa.map(item => (
             <option key={item.Id_PhuongXa} value={item.Ten_PhuongXa}>{item.Ten_PhuongXa}</option>
           ))}
         </select>
       </div>
-      <div className="flex space-x-4">
-        <input type="number" placeholder="Lương tối thiểu" className="w-full border px-3 py-2 rounded"
-          value={filterData.MucLuongMin || ''} onChange={e => setFilterData({ ...filterData, MucLuongMin: parseInt(e.target.value) || null })} />
-        <input type="number" placeholder="Lương tối đa" className="w-full border px-3 py-2 rounded"
-          value={filterData.MucLuongMax || ''} onChange={e => setFilterData({ ...filterData, MucLuongMax: parseInt(e.target.value) || null })} />
-      </div>
 
-      <div className="flex space-x-4">
-        <input type="number" placeholder="Tuổi tối thiểu" className="w-full border px-3 py-2 rounded"
-          value={filterData.DoTuoiMin || ''} onChange={e => setFilterData({ ...filterData, DoTuoiMin: parseInt(e.target.value) || null })} />
-        <input type="number" placeholder="Tuổi tối đa" className="w-full border px-3 py-2 rounded"
-          value={filterData.DoTuoiMax || ''} onChange={e => setFilterData({ ...filterData, DoTuoiMax: parseInt(e.target.value) || null })} />
-      </div>
-
-      <div className="flex space-x-4">
-        <input type="number" placeholder="Kinh nghiệm (năm)" className="w-full border px-3 py-2 rounded"
-          value={filterData.KinhNghiem || ''} onChange={e => setFilterData({ ...filterData, KinhNghiem: parseInt(e.target.value) || null })} />
-        <select value={filterData.GioiTinh} onChange={e => setFilterData({ ...filterData, GioiTinh: e.target.value })} className="w-full border px-3 py-2 rounded">
+      <h2 className="font-bold text-lg text-blue-700">Thông tin bổ sung</h2>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <input type="number" placeholder="Lương tối thiểu" className="border p-2 rounded" value={filterData.MucLuongMin || ''} onChange={e => setFilterData({ ...filterData, MucLuongMin: parseInt(e.target.value) || null })} />
+        <input type="number" placeholder="Lương tối đa" className="border p-2 rounded" value={filterData.MucLuongMax || ''} onChange={e => setFilterData({ ...filterData, MucLuongMax: parseInt(e.target.value) || null })} />
+        <input type="number" placeholder="Tuổi tối thiểu" className="border p-2 rounded" value={filterData.DoTuoiMin || ''} onChange={e => setFilterData({ ...filterData, DoTuoiMin: parseInt(e.target.value) || null })} />
+        <input type="number" placeholder="Tuổi tối đa" className="border p-2 rounded" value={filterData.DoTuoiMax || ''} onChange={e => setFilterData({ ...filterData, DoTuoiMax: parseInt(e.target.value) || null })} />
+        <input type="number" placeholder="Kinh nghiệm (năm)" className="border p-2 rounded" value={filterData.KinhNghiem || ''} onChange={e => setFilterData({ ...filterData, KinhNghiem: parseInt(e.target.value) || null })} />
+        <select className="border p-2 rounded" value={filterData.GioiTinh} onChange={e => setFilterData({ ...filterData, GioiTinh: e.target.value })}>
           <option value="">Giới tính</option>
           <option value="Nam">Nam</option>
           <option value="Nữ">Nữ</option>
         </select>
       </div>
-      {/* Chuyên môn */}
-      <select value={filterData.ChuyenMon} onChange={e => setFilterData({ ...filterData, ChuyenMon: e.target.value })} className="w-full border px-3 py-2 rounded">
-        <option value="">Chuyên môn</option>
-        {chuyenmon.map(item => (
-          <option key={item.Id_ChuyenMon} value={item.Ten_ChuyenMon}>{item.Ten_ChuyenMon}</option>
-        ))}
-      </select>
 
-      {/* Trình độ - Cấp bậc - Ngoại ngữ */}
-      <div className="flex space-x-4">
-        <select value={filterData.TrinhDo} onChange={e => setFilterData({ ...filterData, TrinhDo: e.target.value })} className="w-full border px-3 py-2 rounded">
+      <h2 className="font-bold text-lg text-blue-700">Học vấn & Ngôn ngữ</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <select className="border p-2 rounded" value={filterData.TrinhDo} onChange={e => setFilterData({ ...filterData, TrinhDo: e.target.value })}>
           <option value="">Trình độ</option>
           {trinhdo.map(item => (
             <option key={item.Id_TrinhDo} value={item.Ten_TrinhDo}>{item.Ten_TrinhDo}</option>
           ))}
         </select>
-        <select value={filterData.CapBac} onChange={e => setFilterData({ ...filterData, CapBac: e.target.value })} className="w-full border px-3 py-2 rounded">
+        <select className="border p-2 rounded" value={filterData.CapBac} onChange={e => setFilterData({ ...filterData, CapBac: e.target.value })}>
           <option value="">Cấp bậc</option>
           {capbac.map(item => (
             <option key={item.Id_CapBac} value={item.Ten_CapBac}>{item.Ten_CapBac}</option>
           ))}
         </select>
-        <select value={filterData.NgoaiNgu} onChange={e => setFilterData({ ...filterData, NgoaiNgu: e.target.value })} className="w-full border px-3 py-2 rounded">
+        <select className="border p-2 rounded" value={filterData.NgoaiNgu} onChange={e => setFilterData({ ...filterData, NgoaiNgu: e.target.value })}>
           <option value="">Ngoại ngữ</option>
           {ngoaingu.map(item => (
             <option key={item.Id_NgoaiNgu} value={item.Ten_NgoaiNgu}>{item.Ten_NgoaiNgu}</option>
           ))}
         </select>
-      </div>
-
-      {/* Kỹ năng chuyên môn */}
-      <label className="block mt-2">Kỹ năng:</label>
-      <div className="flex flex-wrap gap-3">
-        {kynang.map(item => (
-          <label key={item.Id_KyNang} className="inline-flex items-center">
-            <input
-              type="checkbox"
-              value={item.Ten_KyNang}
-              checked={filterData.KyNang.includes(item.Ten_KyNang)}
-              onChange={(e) => handleCheckboxChange(e, 'KyNang')}
-              className="mr-1"
-            />
-            {item.Ten_KyNang}
-          </label>
+        <select className="border p-2 rounded" value={filterData.ChuyenMon} onChange={e => setFilterData({ ...filterData, ChuyenMon: e.target.value })}>
+        <option value="">Chuyên môn</option>
+        {chuyenmon.map(item => (
+          <option key={item.Id_ChuyenMon} value={item.Ten_ChuyenMon}>{item.Ten_ChuyenMon}</option>
         ))}
+      </select>
       </div>
 
-      {/* Kỹ năng mềm */}
-      <label className="block mt-2">Kỹ năng mềm:</label>
-      <div className="flex flex-wrap gap-3">
-        {kynangmem.map(item => (
-          <label key={item.Id_KyNangMem} className="inline-flex items-center">
-            <input
-              type="checkbox"
-              value={item.Ten_KyNangMem}
-              checked={filterData.KyNangMem.includes(item.Ten_KyNangMem)}
-              onChange={(e) => handleCheckboxChange(e, 'KyNangMem')}
-              className="mr-1"
-            />
-            {item.Ten_KyNangMem}
-          </label>
-        ))}
+      <div className="mt-6">
+        <h2 className="font-bold text-lg text-blue-700">Kỹ năng chuyên môn</h2>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-2">
+          {kynang.map(item => (
+            <label key={item.Id_KyNang} className="inline-flex items-center">
+              <input type="checkbox" value={item.Ten_KyNang} checked={filterData.KyNang.includes(item.Ten_KyNang)} onChange={(e) => handleCheckboxChange(e, 'KyNang')} className="mr-2" />
+              {item.Ten_KyNang}
+            </label>
+          ))}
+        </div>
       </div>
 
-      <button type="submit" className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 mt-4">Tìm việc</button>
+      <div className="mt-4">
+        <h2 className="font-bold text-lg text-blue-700">Kỹ năng mềm</h2>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-2">
+          {kynangmem.map(item => (
+            <label key={item.Id_KyNangMem} className="inline-flex items-center">
+              <input type="checkbox" value={item.Ten_KyNangMem} checked={filterData.KyNangMem.includes(item.Ten_KyNangMem)} onChange={(e) => handleCheckboxChange(e, 'KyNangMem')} className="mr-2" />
+              {item.Ten_KyNangMem}
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <button type="submit" className="w-full mt-6 bg-blue-600 text-white py-2 rounded hover:bg-blue-700 font-semibold">
+        Tìm việc
+      </button>
     </form>
   );
 };
