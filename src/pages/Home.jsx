@@ -3,6 +3,7 @@ import { useUser } from '../context/UserContext';
 import FilterForm from '../components/FilterForm';
 import JobList from '../components/JobList';
 import axios from '../axiosInstance'; // Phải import
+import ChatWidget from '../components/ChatWidget';
 
 export default function Home() {
   const { user } = useUser();
@@ -61,6 +62,8 @@ export default function Home() {
           <JobList filters={filters} suggestedJobs={suggestedJobs}  />
         </div>
       </div>
+      <ChatWidget />
     </div>
+    
   );
 }
