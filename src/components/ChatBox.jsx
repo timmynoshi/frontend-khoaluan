@@ -66,29 +66,36 @@ export default function ChatBox() {
       <div className="flex-1 px-4 py-2 space-y-3 overflow-y-auto max-h-[400px]">
         {messages.map((msg, idx) => (
           <div key={idx} className={`flex items-end ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
-            {msg.sender === 'bot' && <Bot className="w-5 h-5 mr-2 text-gray-500" />}
+            {msg.sender === 'bot' && <Bot className="w-6 h-6 mr-2 text-gray-500" />}
             <div className={`max-w-[75%] px-3 py-2 rounded-lg text-sm ${
               msg.sender === 'user'
-                ? 'bg-blue-100 text-right'
-                : 'bg-gray-100'
+                ? 'bg-orange-100 text-right '
+                : 'bg-gray-100 '
             }`}>
               <div className="whitespace-pre-line text-justify">{msg.text}</div>
               <div className="text-xs text-gray-400 mt-1">{msg.time}</div>
             </div>
-            {msg.sender === 'user' && <User className="w-5 h-5 ml-2 text-blue-500" />}
+            {msg.sender === 'user' && <User className="w-6 h-6 ml-2 text-gray-500" />}
           </div>
         ))}
 
         {isTyping && (
-          <div className="text-sm text-gray-500 animate-pulse">Đang trả lời...</div>
+          <div className="text-sm text-gray-500 flex items-center space-x-2">
+            <div className="loader grid grid-cols-3 gap-[2px]">
+              {[...Array(9)].map((_, i) => (
+                <div key={i} className={`square`} id={`sq${i + 1}`}></div>
+              ))}
+            </div>
+          </div>
         )}
+
         <div ref={messagesEndRef} />
       </div>
 
       <div className="border-t p-2 flex gap-2">
         <input
           type="text"
-          className="flex-1 border rounded px-3 py-2 text-sm focus:outline-none"
+          className="flex-1 border rounded-lg px-3 py-2 text-sm focus:outline-none"
           placeholder="Nhập câu hỏi..."
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -96,9 +103,12 @@ export default function ChatBox() {
         />
         <button
           onClick={handleSend}
-          className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 text-sm"
+          className="bg-orange-400 text-white px-4 py-2 rounded-lg hover:bg-orange-500 text-sm"
         >
-          Gửi
+          <p style={{ fontFamily: "Menlo, Roboto Mono, monospace" }}>
+            Gửi
+          </p>
+
         </button>
       </div>
     </div>

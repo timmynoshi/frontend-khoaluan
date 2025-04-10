@@ -106,8 +106,10 @@ export default function Register() {
 
         {message && <p className="text-sm text-red-500 mb-2">{message}</p>}
 
-        <button className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
-          Đăng ký
+        <button className="w-full bg-orange-400 text-white py-2 rounded hover:bg-orange-500">
+        <p style={{ fontFamily: "Menlo, Roboto Mono, monospace"}}>
+            Đăng ký
+          </p>
         </button>
       </form>
     </div>

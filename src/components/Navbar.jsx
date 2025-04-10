@@ -17,17 +17,28 @@ export default function Navbar() {
 
   return (
     <nav className="bg-white shadow-md px-6 py-3 flex items-center justify-between">
-      <Link to="/" className="text-xl font-bold text-blue-600 hover:text-blue-800">
+      {/* <Link to="/" className="text-xl font-bold text-orange-400 hover:text-orange-600">
         JobFinder
+      </Link> */}
+
+      <Link to="/" className="ui-btn">
+      <span>
+      JobFinder
+      </span>
       </Link>
+
+
 
       {user ? (
         <div className="relative">
           <button
             onClick={() => setDropdownOpen(!dropdownOpen)}
-            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+            className="flex items-center gap-2 px-4 py-2 bg-orange-400 text-white rounded-xl hover:bg-orange-500"
           >
-            {user.id}
+            <p style={{ fontFamily: "Menlo, Roboto Mono, monospace", fontSize: "17px"}}>
+              {user.id}
+            </p>
+            
             <svg
               className="w-4 h-4"
               fill="none"
@@ -69,9 +80,11 @@ export default function Navbar() {
       ) : (
         <Link
           to="/login"
-          className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+          className="px-4 py-2 bg-orange-400 text-white rounded hover:bg-orange-500"
         >
-          Đăng nhập
+          <p style={{ fontFamily: "Menlo, Roboto Mono, monospace"}}>
+            Đăng nhập
+          </p>
         </Link>
       )}
     </nav>
