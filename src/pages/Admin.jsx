@@ -198,7 +198,7 @@ export default function Admin() {
       <h2 className="text-xl font-semibold mb-2">📌 Danh sách Ứng viên</h2>
       <button
         onClick={() => openUvForm()}
-        className="mb-4 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
+        className="mb-4 px-4 py-2 bg-green-400 text-white rounded hover:bg-green-500"
       >
         ➕ Thêm ứng viên
       </button>
@@ -223,9 +223,9 @@ export default function Admin() {
               <td className="border px-4 py-2">{uv.sdt}</td>
               <td className="border px-4 py-2">{uv.email}</td>
               <td className="border px-4 py-2 space-x-2">
-                <button className="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600"
+                <button className="px-3 py-1 bg-blue-400 text-white rounded hover:bg-blue-500"
                   onClick={() => openUvForm(uv)}>✏️ Sửa</button>
-                <button className="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600"
+                <button className="px-3 py-1 bg-red-400 text-white rounded hover:bg-red-500"
                   onClick={() => handleDeleteUV(uv.id)}>🗑️ Xoá</button>
               </td>
             </tr>
@@ -237,7 +237,7 @@ export default function Admin() {
       <h2 className="text-xl font-semibold mb-2">🏢 Danh sách Công ty</h2>
       <button
         onClick={() => openCtForm()}
-        className="mb-4 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
+        className="mb-4 px-4 py-2 bg-green-400 text-white rounded hover:bg-green-500"
       >
         ➕ Thêm công ty
       </button>
@@ -264,9 +264,9 @@ export default function Admin() {
               <td className="border px-4 py-2">{ct.maSoThue}</td>
               <td className="border px-4 py-2">{ct.diaChi}</td>
               <td className="border px-4 py-2 space-x-2">
-                <button className="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600"
+                <button className="px-3 py-1 bg-blue-400 text-white rounded hover:bg-blue-500"
                   onClick={() => openCtForm(ct)}>✏️ Sửa</button>
-                <button className="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600"
+                <button className="px-3 py-1 bg-red-400 text-white rounded hover:bg-red-500"
                   onClick={() => handleDeleteCT(ct.id)}>🗑️ Xoá</button>
               </td>
             </tr>

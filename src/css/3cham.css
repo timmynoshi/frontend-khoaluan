@@ -255,7 +255,7 @@
   @keyframes firework {
     0% {
       opacity: 1;
-      box-shadow: 0 0 0 -2px 	#fb923c, 0 0 0 -2px #fb923c, 0 0 0 -2px 	#fb923c, 0 0 0 -2px #fb923c, 0 0 0 -2px 	#fb923c, 0 0 0 -2px #fb923c;
+      box-shadow: 0 0 0 -2px 	#22c55e, 0 0 0 -2px #22c55e, 0 0 0 -2px 	#22c55e, 0 0 0 -2px #22c55e, 0 0 0 -2px 	#22c55e, 0 0 0 -2px #22c55e;
     }
   
     30% {
@@ -264,6 +264,6 @@
   
     100% {
       opacity: 0;
-      box-shadow: 0 -15px 0 0px #fb923c, 14px -8px 0 0px #fb923c, 14px 8px 0 0px #fb923c, 0 15px 0 0px #fb923c, -14px 8px 0 0px	#fb923c, -14px -8px 0 0px #fb923c;
+      box-shadow: 0 -15px 0 0px #22c55e, 14px -8px 0 0px #22c55e, 14px 8px 0 0px #22c55e, 0 15px 0 0px #22c55e, -14px 8px 0 0px	#22c55e, -14px -8px 0 0px #22c55e;
     }
   }

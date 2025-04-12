@@ -67,15 +67,15 @@ export default function Login() {
 
         <button
           type="submit"
-          className="w-full bg-orange-400 text-white py-2 rounded hover:bg-orange-500"
+          className="w-full bg-green-400 text-white py-2 rounded-lg hover:bg-green-500"
         >
-          <p style={{ fontFamily: "Menlo, Roboto Mono, monospace"}}>
+          <p style={{ fontFamily: "Menlo, Roboto Mono, monospace", color: "#343434"}}>
             Đăng nhập
           </p>
         </button>
         <p className="mt-4 text-sm text-center">
             Bạn chưa có tài khoản?{" "}
-                <a href="/register" className="text-orange-500 hover:underline">
+                <a href="/register" className="text-green-500 hover:underline">
                     Đăng ký
                 </a>
         </p>

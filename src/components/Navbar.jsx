@@ -33,9 +33,10 @@ export default function Navbar() {
         <div className="relative">
           <button
             onClick={() => setDropdownOpen(!dropdownOpen)}
-            className="flex items-center gap-2 px-4 py-2 bg-orange-400 text-white rounded-xl hover:bg-orange-500"
+            className="flex items-center gap-2 px-4 py-2 bg-green-400 text-white rounded-lg hover:bg-green-500"
+            style={{color: "#343434"}}
           >
-            <p style={{ fontFamily: "Menlo, Roboto Mono, monospace", fontSize: "17px"}}>
+            <p style={{ fontFamily: "Menlo, Roboto Mono, monospace", fontSize: "17px", color: "#343434"}}>
               {user.id}
             </p>
             
@@ -80,9 +81,9 @@ export default function Navbar() {
       ) : (
         <Link
           to="/login"
-          className="px-4 py-2 bg-orange-400 text-white rounded hover:bg-orange-500"
+          className="px-4 py-2 bg-green-400 text-white rounded-lg hover:bg-green-500"
         >
-          <p style={{ fontFamily: "Menlo, Roboto Mono, monospace"}}>
+          <p style={{ fontFamily: "Menlo, Roboto Mono, monospace", color: "#343434"}}>
             Đăng nhập
           </p>
         </Link>

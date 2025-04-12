@@ -65,12 +65,13 @@ const JobList = ({ filters, suggestedJobs }) => {
   return (
     <div className="mt-6">
       <h2 className="text-2xl font-bold mb-4"></h2>
-      <div className="space-y-4 max-h-[1070px] overflow-y-auto pr-2">
+      <div className="space-y-4 max-h-[1037px] overflow-y-auto pr-2 overflow-x-visible p-4">
         {jobs.length === 0 ? (
           <p>Chưa có công việc phù hợp.</p>
         ) : (
           jobs.map((job) => (
-            <div key={job.Id_CongViec} className="border rounded-xl shadow p-4 bg-white hover:border-orange-500">
+            <div key={job.Id_CongViec} 
+            className="border rounded-lg shadow p-4 mr-2 bg-white hover:border-green-500 transition-transform duration-200 transform-gpu will-change-transform hover:scale-102">
               <div
                 className="cursor-pointer"
                 onClick={() => toggleExpand(job.Id_CongViec)}

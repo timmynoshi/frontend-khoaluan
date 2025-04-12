@@ -69,7 +69,7 @@ export default function ChatBox() {
             {msg.sender === 'bot' && <Bot className="w-6 h-6 mr-2 text-gray-500" />}
             <div className={`max-w-[75%] px-3 py-2 rounded-lg text-sm ${
               msg.sender === 'user'
-                ? 'bg-orange-100 text-right '
+                ? 'bg-indigo-100 text-right '
                 : 'bg-gray-100 '
             }`}>
               <div className="whitespace-pre-line text-justify">{msg.text}</div>
@@ -103,7 +103,7 @@ export default function ChatBox() {
         />
         <button
           onClick={handleSend}
-          className="bg-orange-400 text-white px-4 py-2 rounded-lg hover:bg-orange-500 text-sm"
+          className="bg-green-400 text-white px-4 py-2 rounded-lg hover:bg-green-500 text-sm"
         >
           <p style={{ fontFamily: "Menlo, Roboto Mono, monospace" }}>
             Gửi

@@ -90,10 +90,10 @@ export default function Profile() {
       <p><strong>Địa chỉ:</strong> {info.diaChi.phuong}, {info.diaChi.quan}, {info.diaChi.tinh}</p>
 
       <button
-        className="mt-4 px-4 py-2 bg-orange-400 text-white rounded hover:bg-orange-500"
+        className="mt-4 px-4 py-2 bg-green-400 text-white rounded hover:bg-green-500"
         onClick={() => setShowEdit(true)}
       >
-        <p style={{ fontFamily: "Menlo, Roboto Mono, monospace"}}>
+        <p style={{ fontFamily: "Menlo, Roboto Mono, monospace", color: "#343434"}}>
             Sửa thông tin
           </p>
       </button>
@@ -131,7 +131,7 @@ export default function Profile() {
                 <button onClick={() => setShowEdit(false)} className="px-4 py-2 border rounded"><p style={{ fontFamily: "Menlo, Roboto Mono, monospace"}}>
             Hủy
           </p></button>
-                <button onClick={handleSave} className="px-4 py-2 bg-orange-400 text-white rounded hover:bg-orange-500"><p style={{ fontFamily: "Menlo, Roboto Mono, monospace"}}>
+                <button onClick={handleSave} className="px-4 py-2 bg-green-400 text-white rounded hover:bg-green-500"><p style={{ fontFamily: "Menlo, Roboto Mono, monospace", color: "#343434"}}>
             Lưu
           </p></button>
               </div>
