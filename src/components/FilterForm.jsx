@@ -114,8 +114,8 @@ const FilterForm = ({ onFilterChange, onSuggestJobs }) => {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      <h2 className="font-bold text-lg text-green-500"><p style={{ fontFamily: "Menlo, Roboto Mono, monospace" ,fontSize: "20px"}}>
-        Ngành nghề
+      <h2 className="font-bold text-lg text-green-600"><p style={{ fontFamily: "Menlo, Roboto Mono, monospace" ,fontSize: "20px"}}>
+        Lĩnh vực quan tâm
       </p>
       </h2>
 
@@ -221,8 +221,8 @@ const FilterForm = ({ onFilterChange, onSuggestJobs }) => {
 
 
 
-      <h2 className="font-bold text-lg text-green-500"><p style={{ fontFamily: "Menlo, Roboto Mono, monospace" ,fontSize: "20px"}}>
-        Địa điểm
+      <h2 className="font-bold text-lg text-green-600"><p style={{ fontFamily: "Menlo, Roboto Mono, monospace" ,fontSize: "20px"}}>
+        Địa điểm làm việc 
       </p>
       </h2>
       {/* <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
@@ -328,8 +328,8 @@ const FilterForm = ({ onFilterChange, onSuggestJobs }) => {
 
        
 
-      <h2 className="font-bold text-lg text-green-500"><p style={{ fontFamily: "Menlo, Roboto Mono, monospace" ,fontSize: "20px"}}>
-        Thông tin bổ sung
+      <h2 className="font-bold text-lg text-green-600"><p style={{ fontFamily: "Menlo, Roboto Mono, monospace" ,fontSize: "20px"}}>
+        Yêu cầu công việc 
       </p>
       </h2>
       {/* <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
@@ -434,7 +434,7 @@ const FilterForm = ({ onFilterChange, onSuggestJobs }) => {
       </div>
 
 
-      <h2 className="font-bold text-lg text-green-500"><p style={{ fontFamily: "Menlo, Roboto Mono, monospace" ,fontSize: "20px"}}>
+      <h2 className="font-bold text-lg text-green-600"><p style={{ fontFamily: "Menlo, Roboto Mono, monospace" ,fontSize: "20px"}}>
         Học vấn & Ngôn ngữ
       </p>
       </h2>
@@ -595,7 +595,7 @@ const FilterForm = ({ onFilterChange, onSuggestJobs }) => {
 
 
 <div className="mt-4">
-<h2 className="font-bold text-lg text-green-500"><p style={{ fontFamily: "Menlo, Roboto Mono, monospace" ,fontSize: "18px"}}>
+<h2 className="font-bold text-lg text-green-600"><p style={{ fontFamily: "Menlo, Roboto Mono, monospace" ,fontSize: "18px"}}>
         Kỹ năng chuyên môn
       </p>
       </h2>
@@ -624,7 +624,7 @@ const FilterForm = ({ onFilterChange, onSuggestJobs }) => {
 
 
 <div className="mt-4">
-<h2 className="font-bold text-lg text-green-500"><p style={{ fontFamily: "Menlo, Roboto Mono, monospace" ,fontSize: "18px"}}>
+<h2 className="font-bold text-lg text-green-600"><p style={{ fontFamily: "Menlo, Roboto Mono, monospace" ,fontSize: "18px"}}>
         Kỹ năng mềm
       </p>
       </h2>
@@ -696,7 +696,7 @@ const FilterForm = ({ onFilterChange, onSuggestJobs }) => {
       </button> */}
 
 
-      <button 
+      {/* <button 
       class="buttonsiu1 ml-2 mt-1 flex-1 p-1" 
       type="button"
         onClick={() => {
@@ -704,7 +704,7 @@ const FilterForm = ({ onFilterChange, onSuggestJobs }) => {
           if(onSuggestJobs) onSuggestJobs();
         }}><span><p style={{ fontFamily: "Menlo, Roboto Mono, monospace", fontSize: "18px"}}>
         Gợi ý việc làm
-      </p></span></button>
+      </p></span></button> */}
 
     </div>
     </form>

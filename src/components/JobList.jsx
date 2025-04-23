@@ -71,7 +71,7 @@ const JobList = ({ filters, suggestedJobs }) => {
         ) : (
           jobs.map((job) => (
             <div key={job.Id_CongViec} 
-            className="border rounded-lg shadow p-4 mr-2 bg-white hover:border-green-500 transition-transform duration-200 transform-gpu will-change-transform hover:scale-102">
+            className="border rounded-lg shadow p-4 mr-2 bg-white hover:border-green-600 transition-transform duration-200 transform-gpu will-change-transform hover:scale-102">
               <div
                 className="cursor-pointer"
                 onClick={() => toggleExpand(job.Id_CongViec)}
